@@ -1,0 +1,32 @@
+#!/bin/sh
+# One file = one commit. Allowed exceptions (see CONTRIBUTING.md):
+#   - a manifest and its lockfile together
+#   - a rename or move (with the import updates it requires)
+#   - an explicit override: ALLOW_MULTI_FILE_COMMIT=1 (initial scaffold only)
+set -eu
+
+if [ "${ALLOW_MULTI_FILE_COMMIT:-}" = "1" ]; then
+  exit 0
+fi
+
+changes="$(git diff --cached --name-status -M)"
+count="$(printf '%s\n' "$changes" | grep -c . || true)"
+
+if [ "$count" -le 1 ]; then
+  exit 0
+fi
+
+if printf '%s\n' "$changes" | grep -qE '^R'; then
+  exit 0
+fi
+
+names="$(git diff --cached --name-only | sed 's#.*/##' | LC_ALL=C sort | tr '\n' ' ')"
+case "$names" in
+  "package-lock.json package.json " | "package.json pnpm-lock.yaml " | "package.json yarn.lock " | "bun.lock package.json ")
+    exit 0
+    ;;
+esac
+
+echo "pre-commit: $count files are staged. Rule: one file = one commit." >&2
+echo "Stage and commit each file separately (see CONTRIBUTING.md)." >&2
+exit 1
