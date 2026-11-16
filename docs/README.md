@@ -25,4 +25,4 @@ Vuga est une application (mobile + web) qui rend la location de logements à Bra
 - Décidé : validé par le porteur du projet.
 - À valider : proposition, pas encore tranchée.
 
-_Statut : phase de réflexion/conception. Aucun code pour l'instant._
+_Statut : conception largement terminée ; `apps/mobile` contient un essai de cadrage de la chaîne d'outils (voir docs/12)._
