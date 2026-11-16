@@ -1,0 +1,2 @@
+^co-authored-by:.*(claude|anthropic|opencode|codebuff|freebuff|copilot|cursor|codex|openai|gemini|chatgpt)
+generated with
