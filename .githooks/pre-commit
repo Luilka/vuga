@@ -1,32 +1,16 @@
 #!/bin/sh
-# One file = one commit. Allowed exceptions (see CONTRIBUTING.md):
-#   - a manifest and its lockfile together
-#   - a rename or move (with the import updates it requires)
-#   - an explicit override: ALLOW_MULTI_FILE_COMMIT=1 (initial scaffold only)
+# One file = one commit. Exceptions: see scripts/git/allowed-file-set.sh and CONTRIBUTING.md.
+# Override for the initial scaffold only: ALLOW_MULTI_FILE_COMMIT=1
 set -eu
 
 if [ "${ALLOW_MULTI_FILE_COMMIT:-}" = "1" ]; then
   exit 0
 fi
 
-changes="$(git diff --cached --name-status -M)"
-count="$(printf '%s\n' "$changes" | grep -c . || true)"
+scripts="$(cd "$(dirname "$0")/../scripts/git" && pwd)"
 
-if [ "$count" -le 1 ]; then
-  exit 0
+if ! git diff --cached --name-status -M | sh "$scripts/allowed-file-set.sh"; then
+  echo "pre-commit: more than one file is staged. Rule: one file = one commit." >&2
+  echo "Stage and commit each file separately (see CONTRIBUTING.md)." >&2
+  exit 1
 fi
-
-if printf '%s\n' "$changes" | grep -qE '^R'; then
-  exit 0
-fi
-
-names="$(git diff --cached --name-only | sed 's#.*/##' | LC_ALL=C sort | tr '\n' ' ')"
-case "$names" in
-  "package-lock.json package.json " | "package.json pnpm-lock.yaml " | "package.json yarn.lock " | "bun.lock package.json ")
-    exit 0
-    ;;
-esac
-
-echo "pre-commit: $count files are staged. Rule: one file = one commit." >&2
-echo "Stage and commit each file separately (see CONTRIBUTING.md)." >&2
-exit 1
