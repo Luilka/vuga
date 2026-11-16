@@ -19,10 +19,10 @@ Vuga est une application (mobile + web) qui rend la location de logements à Bra
 | [11-standards-qualite.md](11-standards-qualite.md) | Standards de documentation et de code, définition de « terminé » |
 | [12-stack-mobile-et-securite-dependances.md](12-stack-mobile-et-securite-dependances.md) | Pile mobile, versions, CVE, chaîne d'approvisionnement, skills |
 | [13-contribution-git.md](13-contribution-git.md) | Recherche : branches, fusion, commits par fichier, attribution d'IA |
-| [adr/](adr/) | Décisions d'architecture (0001 pnpm, 0002 Node 26, 0003 tests, 0004 style) |
+| [adr/](adr/) | Décisions d'architecture (0001 pnpm, 0002 Node 26, 0003 tests, 0004 style, 0005 règles de lint) |
 
 ## Convention
 - Décidé : validé par le porteur du projet.
 - À valider : proposition, pas encore tranchée.
 
-_Statut : phase de réflexion/conception. Aucun code pour l'instant._
+_Statut : conception largement terminée ; `apps/mobile` contient un essai de cadrage de la chaîne d'outils (voir docs/12)._

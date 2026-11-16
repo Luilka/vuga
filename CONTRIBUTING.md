@@ -98,9 +98,10 @@ Réglages à appliquer à `main` (jeu de règles GitHub, à adapter à l'héberg
 2. Une publication est une étiquette `vX.Y.Z` sur `main` (ou sur `release/x.y`).
 3. Les notes de version sont générées à partir des commits.
 
-## 8. Contrôles en intégration continue (à créer avec le dépôt)
+## 8. Contrôles en intégration continue
 
-- Format, lint, types, tests, audit des dépendances (README).
-- Chaque commit de la demande modifie un seul fichier ou relève d'une exception.
-- Aucun commit ne contient d'attribution d'IA.
-- Les messages respectent Conventional Commits.
+Définis dans `.github/workflows/ci.yml`, deux jobs obligatoires pour fusionner :
+- `commits` : chaque commit de la demande modifie un seul fichier ou relève d'une exception, ne contient aucune attribution d'IA, et respecte Conventional Commits (sujet de 72 caractères au plus). Scripts : `scripts/git/`, testés par `scripts/git/test.sh`.
+- `app` : types, lint (règles de structure comprises), tests et audit des dépendances.
+
+Pas encore en place : formatage automatique, seuils de couverture, OSV-Scanner.

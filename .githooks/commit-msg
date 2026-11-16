@@ -1,15 +1,14 @@
 #!/bin/sh
-# Removes AI attribution lines (co-author trailers, "Generated with ...")
-# from a commit message, whatever tool wrote them.
+# Removes AI attribution lines from a commit message, whatever tool wrote them.
+# Patterns: scripts/git/ai-attribution-patterns.txt
 set -eu
 
 message_file="$1"
+patterns="$(cd "$(dirname "$0")/../scripts/git" && pwd)/ai-attribution-patterns.txt"
 cleaned_file="$(mktemp)"
 trap 'rm -f "$cleaned_file"' EXIT
 
-pattern='^co-authored-by:.*(claude|anthropic|opencode|codebuff|freebuff|copilot|cursor|codex|openai|gemini|chatgpt)|generated with'
-
-grep -viE "$pattern" "$message_file" > "$cleaned_file" || true
+grep -viE -f "$patterns" "$message_file" > "$cleaned_file" || true
 
 if ! cmp -s "$message_file" "$cleaned_file"; then
   cat "$cleaned_file" > "$message_file"

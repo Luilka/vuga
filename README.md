@@ -101,7 +101,7 @@ Contrôle : `tsc --noEmit` et ESLint typé en intégration continue.
 8. Aucun secret dans le dépôt.
 9. Les skills et plugins d'IA sont lus avant installation ; source officielle d'abord.
 
-Contrôle : audit du gestionnaire de paquets et OSV-Scanner en intégration continue, mises à jour automatiques, revue des dépendances (docs/12).
+Contrôle : audit du gestionnaire de paquets en intégration continue, revue des dépendances (docs/12). À ajouter : OSV-Scanner et mises à jour automatiques.
 
 ### 8. Historique, revue, documentation
 
@@ -118,7 +118,9 @@ Aucun processus ne garantit zéro bug. L'objectif est zéro bug connu à la livr
 
 ## Commandes cibles
 
-Depuis `apps/mobile` : `pnpm test` (tests), `pnpm typecheck` (types). Depuis la racine : `pnpm audit`. À créer : lint, formatage, règles de structure, et une commande unique `check` (format, lint, types, tests, audit) qui doit passer avant toute fusion.
+Depuis la racine, `pnpm run check` enchaîne : tests des scripts git, types, lint (règles de structure comprises), tests et audit des dépendances (blocage à partir de la gravité haute). Elle doit passer avant toute fusion et tourne en intégration continue (`.github/workflows/ci.yml`).
+
+Pas encore en place : formatage automatique, seuils de couverture, OSV-Scanner, et le contrôle de la règle « une fonctionnalité n'importe que l'interface publique d'une autre ».
 
 ## Documentation
 
